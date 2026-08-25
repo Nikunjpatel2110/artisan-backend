@@ -1,0 +1,11 @@
+const router = require("express").Router();
+const c = require("../controllers/productController");
+const { requireUser, requireRole } = require("../middleware/auth");
+router.get("/", c.list);
+router.get("/mine", requireUser, requireRole("Vendor"), c.mine);
+router.get("/vendor/:vendorId", c.byVendor);
+router.get("/:id", c.getOne);
+router.post("/", requireUser, requireRole("Vendor"), c.create);
+router.put("/:id", requireUser, requireRole("Vendor"), c.update);
+router.delete("/:id", requireUser, requireRole("Vendor"), c.remove);
+module.exports = router;
